@@ -17,9 +17,8 @@ export function runRegex(pattern, flags, text) {
   for (const m of text.matchAll(re)) {
     const start = m.index
     const end = start + m[0].length
+    if (end === start) continue // skip zero-length matches to avoid duplicated output
     if (start > last) segments.push({ text: text.slice(last, start), match: false })
-    // guard against zero-length matches to avoid infinite empty highlights
-    if (end === start) { continue }
     segments.push({ text: text.slice(start, end), match: true })
     count++
     last = end
