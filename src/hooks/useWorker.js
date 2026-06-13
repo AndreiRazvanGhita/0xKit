@@ -46,6 +46,14 @@ export function useWorker(createWorker) {
   const run = useCallback((payload) => {
     const worker = workerRef.current
     if (!worker) return Promise.reject(new Error('worker not ready'))
+    // Settle any previous in-flight run as superseded so its promise never hangs.
+    if (pendingRef.current) {
+      const prev = pendingRef.current
+      pendingRef.current = null
+      const superseded = new Error('superseded')
+      superseded.superseded = true
+      prev.reject(superseded)
+    }
     const id = ++idRef.current
     setBusy(true); setProgress(null)
     return new Promise((resolve, reject) => {
