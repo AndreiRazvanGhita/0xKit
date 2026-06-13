@@ -1,6 +1,7 @@
 // Split on spaces, underscores, hyphens, and camelCase boundaries into words.
 function words(input) {
   return input
+    .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
     .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
     .split(/[\s_\-./]+/)
     .filter(Boolean)
