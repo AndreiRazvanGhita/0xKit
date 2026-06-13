@@ -7,17 +7,20 @@ export function convertBase64(input) {
 
   const compact = input.replace(/\s+/g, '')
   if (looksLikeBase64(compact)) {
-    try {
-      return { direction: 'decode', output: decode(compact) }
-    } catch {
-      // fall through to encode
-    }
+    return { direction: 'decode', output: decode(compact) }
   }
   return { direction: 'encode', output: encode(input) }
 }
 
 function looksLikeBase64(s) {
-  return s.length >= 4 && s.length % 4 === 0 && BASE64_RE.test(s)
+  if (s.length < 4 || s.length % 4 !== 0 || !BASE64_RE.test(s)) return false
+  try {
+    const decoded = decode(s)
+    if (decoded.includes('�')) return false   // invalid UTF-8 -> not real base64 text
+    return encode(decoded) === s                    // must round-trip exactly
+  } catch {
+    return false
+  }
 }
 
 function encode(str) {
