@@ -12,8 +12,14 @@ export function formatJson(input) {
 }
 
 function lineFromError(input, err) {
-  const match = /position (\d+)/.exec(err.message)
-  if (!match) return null
-  const pos = Number(match[1])
-  return input.slice(0, pos).split('\n').length
+  // Some engines report the line directly, e.g. "...(line 3 column 5)".
+  const lineMatch = /line (\d+)/.exec(err.message)
+  if (lineMatch) return Number(lineMatch[1])
+  // Older format: "...at position N" — derive the line from the byte offset.
+  const posMatch = /position (\d+)/.exec(err.message)
+  if (posMatch) {
+    const pos = Number(posMatch[1])
+    return input.slice(0, pos).split('\n').length
+  }
+  return null
 }
