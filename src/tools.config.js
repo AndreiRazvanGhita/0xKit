@@ -1,3 +1,4 @@
+import { About } from './tools/about/About.jsx'
 import { JsonFormatter } from './tools/json/JsonFormatter.jsx'
 import { Base64 } from './tools/base64/Base64.jsx'
 import { UrlCodec } from './tools/url/UrlCodec.jsx'
@@ -10,6 +11,7 @@ import { HashGenerator } from './tools/hash/HashGenerator.jsx'
 // Single source of truth. Add a tool here (id, name, icon, component) and the
 // sidebar, router, and search pick it up automatically.
 export const tools = [
+  { id: 'about', name: 'About', icon: 'ℹ', component: About },
   { id: 'json', name: 'JSON Formatter', icon: '{}', component: JsonFormatter },
   { id: 'base64', name: 'Base64', icon: '64', component: Base64 },
   { id: 'url', name: 'URL Encode', icon: '%', component: UrlCodec },
