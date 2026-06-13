@@ -5,6 +5,7 @@ import { RegexTester } from './tools/regex/RegexTester.jsx'
 import { Timestamp } from './tools/timestamp/Timestamp.jsx'
 import { ColorConverter } from './tools/color/ColorConverter.jsx'
 import { TextCase } from './tools/textcase/TextCase.jsx'
+import { HashGenerator } from './tools/hash/HashGenerator.jsx'
 
 // Single source of truth. Add a tool here (id, name, icon, component) and the
 // sidebar, router, and search pick it up automatically.
@@ -16,4 +17,5 @@ export const tools = [
   { id: 'timestamp', name: 'Timestamp', icon: '🕑', component: Timestamp },
   { id: 'color', name: 'Color Converter', icon: '🎨', component: ColorConverter },
   { id: 'textcase', name: 'Text Case', icon: 'Aa', component: TextCase },
+  { id: 'hash', name: 'Hash Generator', icon: '#', component: HashGenerator },
 ]
