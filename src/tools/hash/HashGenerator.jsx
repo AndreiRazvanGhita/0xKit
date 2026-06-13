@@ -10,7 +10,9 @@ export function HashGenerator() {
 
   useEffect(() => {
     let cancelled = false
-    hashText(algorithm, input).then((d) => { if (!cancelled) setDigest(d) })
+    hashText(algorithm, input)
+      .then((d) => { if (!cancelled) setDigest(d) })
+      .catch(() => { if (!cancelled) setDigest('') })
     return () => { cancelled = true }
   }, [algorithm, input])
 
