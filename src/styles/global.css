@@ -73,3 +73,7 @@ textarea.field { min-height: 140px; }
   .app__sidebar { grid-row: auto; grid-column: 1; max-height: 38vh; border-right: none; border-bottom: 1px solid var(--border); }
   .app__main { grid-row: auto; }
 }
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+mark { border-radius: 3px; padding: 0 1px; }
+.app__main { scroll-padding-top: 16px; }
