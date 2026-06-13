@@ -70,7 +70,7 @@ function rgbToHsl(r, g, b) {
     h *= 60
     if (h < 0) h += 360
   }
-  return { h: Math.round(h), s: Math.round(s * 100), l: Math.round(l * 100) }
+  return { h: Math.round(h) % 360, s: Math.round(s * 100), l: Math.round(l * 100) }
 }
 
 function hslToRgb(h, s, l) {
