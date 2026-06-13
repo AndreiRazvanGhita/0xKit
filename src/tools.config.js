@@ -6,6 +6,8 @@ import { Timestamp } from './tools/timestamp/Timestamp.jsx'
 import { ColorConverter } from './tools/color/ColorConverter.jsx'
 import { TextCase } from './tools/textcase/TextCase.jsx'
 
+// Single source of truth. Add a tool here (id, name, icon, component) and the
+// sidebar, router, and search pick it up automatically.
 export const tools = [
   { id: 'json', name: 'JSON Formatter', icon: '{}', component: JsonFormatter },
   { id: 'base64', name: 'Base64', icon: '64', component: Base64 },
