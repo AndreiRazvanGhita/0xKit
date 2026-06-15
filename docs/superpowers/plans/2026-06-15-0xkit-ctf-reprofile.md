@@ -2063,34 +2063,89 @@ git commit -m "feat: add Hash Identifier tool"
 
 **Demo:** The app presents as **0xKit** with CTF categories and no leftover dev tools.
 
-### Task 6.1: Rebrand the shell
+### Task 6.1: Minimalist line-icon set + rebrand the shell
 
-**Files:** Modify `index.html`, Modify `src/components/Header.jsx`, Modify `vite.config.js`.
+**Theme note:** 0xKit is **monochrome** (no colored accents — the theme `--accent` is already grayscale) and uses **minimalist line SVG icons, NOT emoji**. This task creates the icon set and replaces every emoji glyph (sidebar tool icons + header brand) with it.
 
-- [ ] **Step 1: Update `index.html` title** — replace the `<title>` line:
+**Files:** Create `src/components/icons.jsx`, Modify `src/components/Sidebar.jsx`, Modify `src/components/Header.jsx`, Modify `src/styles/global.css`, Modify `index.html`, Modify `vite.config.js`.
+
+- [ ] **Step 1: Create `src/components/icons.jsx`** — a zero-dependency monochrome line-icon set. Each icon is a 24×24 stroke SVG that inherits `currentColor`, so it follows the theme and the active-item color.
+
+```jsx
+// Minimalist monochrome line icons (no emoji). Each entry is a 24x24 stroke SVG
+// that inherits the current text color, so icons follow the theme + active state.
+const PATHS = {
+  info: <><circle cx="12" cy="12" r="10" /><line x1="12" y1="16" x2="12" y2="12" /><line x1="12" y1="8" x2="12.01" y2="8" /></>,
+  pipeline: <><path d="M9 17H7A5 5 0 0 1 7 7h2" /><path d="M15 7h2a5 5 0 0 1 0 10h-2" /><line x1="8" y1="12" x2="16" y2="12" /></>,
+  lock: <><rect x="3" y="11" width="18" height="11" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>,
+  xor: <><circle cx="12" cy="12" r="10" /><line x1="12" y1="8" x2="12" y2="16" /><line x1="8" y1="12" x2="16" y2="12" /></>,
+  code: <><polyline points="16 18 22 12 16 6" /><polyline points="8 6 2 12 8 18" /></>,
+  link: <><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" /><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" /></>,
+  search: <><circle cx="11" cy="11" r="8" /><line x1="21" y1="21" x2="16.65" y2="16.65" /></>,
+  help: <><circle cx="12" cy="12" r="10" /><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" /><line x1="12" y1="17" x2="12.01" y2="17" /></>,
+  file: <><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><polyline points="14 2 14 8 20 8" /></>,
+  hash: <><line x1="4" y1="9" x2="20" y2="9" /><line x1="4" y1="15" x2="20" y2="15" /><line x1="10" y1="3" x2="8" y2="21" /><line x1="16" y1="3" x2="14" y2="21" /></>,
+  key: <><circle cx="7.5" cy="15.5" r="5.5" /><path d="M11 12l9-9" /><path d="M16 5l3 3" /></>,
+  regex: <><path d="M17 3v10" /><path d="m12.67 5.5 8.66 5" /><path d="m12.67 10.5 8.66-5" /><rect x="3" y="15" width="6" height="6" rx="2" /></>,
+  diff: <><path d="M5 7h14" /><path d="M5 12h14" /><path d="M5 17h14" /></>,
+  clock: <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></>,
+  terminal: <><polyline points="4 17 10 11 4 5" /><line x1="12" y1="19" x2="20" y2="19" /></>,
+}
+
+export function Icon({ name, size = 18 }) {
+  const path = PATHS[name]
+  if (!path) return null
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none"
+      stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round"
+      aria-hidden="true">
+      {path}
+    </svg>
+  )
+}
+```
+
+- [ ] **Step 2: Render icons in `src/components/Sidebar.jsx`** — add the import `import { Icon } from './icons.jsx'` and replace the icon span `<span className="sidebar__icon">{tool.icon}</span>` with:
+
+```jsx
+                    <span className="sidebar__icon"><Icon name={tool.icon} /></span>
+```
+
+(`tool.icon` becomes an icon key string — see Task 6.3.)
+
+- [ ] **Step 3: Update `src/components/Header.jsx`** — add `import { Icon } from './icons.jsx'` and replace the brand span with the terminal mark + wordmark:
+
+```jsx
+      <span className="header__brand"><Icon name="terminal" size={18} /> 0xKit</span>
+```
+
+- [ ] **Step 4: Align the brand + center icons** — in `src/styles/global.css`, update `.header__brand` and `.sidebar__icon`:
+
+```css
+.header__brand { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
+.sidebar__icon { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
+```
+
+(These replace the existing `.header__brand` and `.sidebar__icon` rules — do not duplicate them.)
+
+- [ ] **Step 5: Update `index.html` title** — replace the `<title>` line:
 
 ```html
     <title>0xKit — Offline CTF Field Kit</title>
 ```
 
-- [ ] **Step 2: Update `src/components/Header.jsx`** — replace the brand span:
-
-```jsx
-      <span className="header__brand">🧰 0xKit</span>
-```
-
-- [ ] **Step 3: Update `vite.config.js` manifest** — set the PWA manifest name/short_name:
+- [ ] **Step 6: Update `vite.config.js` manifest** — set the PWA manifest name/short_name:
 
 ```js
         name: '0xKit — Offline CTF Field Kit',
         short_name: '0xKit',
 ```
 
-- [ ] **Step 4: Commit**
+- [ ] **Step 7: Commit**
 
 ```bash
-git add index.html src/components/Header.jsx vite.config.js
-git commit -m "feat: rebrand shell to 0xKit"
+git add src/components/icons.jsx src/components/Sidebar.jsx src/components/Header.jsx src/styles/global.css index.html vite.config.js
+git commit -m "feat: add minimalist line-icon set and rebrand shell to 0xKit"
 ```
 
 ### Task 6.2: Rewrite About for 0xKit
@@ -2150,26 +2205,27 @@ import { Timestamp } from './tools/timestamp/Timestamp.jsx'
 
 // Single source of truth. Add a tool here (id, name, icon, category, component)
 // and the sidebar, router, and search pick it up automatically.
+// `icon` is a key into the line-icon set in `src/components/icons.jsx` (no emoji).
 export const tools = [
-  { id: 'about', name: 'About', icon: 'ℹ', category: 'About', component: About },
+  { id: 'about', name: 'About', icon: 'info', category: 'About', component: About },
 
-  { id: 'pipeline', name: 'Pipeline', icon: '⛓', category: 'Pipeline', component: Pipeline },
+  { id: 'pipeline', name: 'Pipeline', icon: 'pipeline', category: 'Pipeline', component: Pipeline },
 
-  { id: 'cipher', name: 'Cipher Solver', icon: '🔐', category: 'Crypto', component: Cipher },
-  { id: 'xor', name: 'XOR Brute-Force', icon: '⊕', category: 'Crypto', component: Xor },
+  { id: 'cipher', name: 'Cipher Solver', icon: 'lock', category: 'Crypto', component: Cipher },
+  { id: 'xor', name: 'XOR Brute-Force', icon: 'xor', category: 'Crypto', component: Xor },
 
-  { id: 'base64', name: 'Base64', icon: '64', category: 'Encoding', component: Base64 },
-  { id: 'url', name: 'URL Encode', icon: '%', category: 'Encoding', component: UrlCodec },
+  { id: 'base64', name: 'Base64', icon: 'code', category: 'Encoding', component: Base64 },
+  { id: 'url', name: 'URL Encode', icon: 'link', category: 'Encoding', component: UrlCodec },
 
-  { id: 'fileinspect', name: 'File Inspector', icon: '🔎', category: 'Forensics', component: FileInspect },
-  { id: 'hashid', name: 'Hash Identifier', icon: '❓', category: 'Forensics', component: HashId },
-  { id: 'filehash', name: 'File Hash', icon: '⬚', category: 'Forensics', component: FileHash },
-  { id: 'hash', name: 'Hash Generator', icon: '#', category: 'Forensics', component: HashGenerator },
+  { id: 'fileinspect', name: 'File Inspector', icon: 'search', category: 'Forensics', component: FileInspect },
+  { id: 'hashid', name: 'Hash Identifier', icon: 'help', category: 'Forensics', component: HashId },
+  { id: 'filehash', name: 'File Hash', icon: 'file', category: 'Forensics', component: FileHash },
+  { id: 'hash', name: 'Hash Generator', icon: 'hash', category: 'Forensics', component: HashGenerator },
 
-  { id: 'jwt', name: 'JWT Decoder', icon: '🔑', category: 'Recon', component: Jwt },
-  { id: 'regex', name: 'Regex Tester', icon: '.*', category: 'Recon', component: RegexTester },
-  { id: 'diff', name: 'Text Diff', icon: '±', category: 'Recon', component: Diff },
-  { id: 'timestamp', name: 'Timestamp', icon: '🕑', category: 'Recon', component: Timestamp },
+  { id: 'jwt', name: 'JWT Decoder', icon: 'key', category: 'Recon', component: Jwt },
+  { id: 'regex', name: 'Regex Tester', icon: 'regex', category: 'Recon', component: RegexTester },
+  { id: 'diff', name: 'Text Diff', icon: 'diff', category: 'Recon', component: Diff },
+  { id: 'timestamp', name: 'Timestamp', icon: 'clock', category: 'Recon', component: Timestamp },
 ]
 ```
 
