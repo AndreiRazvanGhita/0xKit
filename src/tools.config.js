@@ -11,11 +11,14 @@ import { Diff } from './tools/diff/Diff.jsx'
 import { FileHash } from './tools/filehash/FileHash.jsx'
 import { Jwt } from './tools/jwt/Jwt.jsx'
 import { Cron } from './tools/cron/Cron.jsx'
+import { Pipeline } from './tools/pipeline/Pipeline.jsx'
 
 // Single source of truth. Add a tool here (id, name, icon, component) and the
 // sidebar, router, and search pick it up automatically.
 export const tools = [
   { id: 'about', name: 'About', icon: 'ℹ', category: 'About', component: About },
+
+  { id: 'pipeline', name: 'Pipeline', icon: '⛓', category: 'Pipeline', component: Pipeline },
 
   { id: 'json', name: 'JSON Formatter', icon: '{}', category: 'Convert & Format', component: JsonFormatter },
   { id: 'base64', name: 'Base64', icon: '64', category: 'Convert & Format', component: Base64 },

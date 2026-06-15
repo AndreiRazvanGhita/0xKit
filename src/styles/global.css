@@ -101,3 +101,11 @@ kbd {
   padding: 1px 6px; border: 1px solid var(--border); border-radius: 6px;
   background: var(--bg-elevated); font: 12px ui-monospace, monospace;
 }
+
+.recipe { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.recipe__step {
+  padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px;
+  background: var(--bg-elevated);
+}
+.recipe__step--error { border-color: var(--error); }
+.btn--active { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
