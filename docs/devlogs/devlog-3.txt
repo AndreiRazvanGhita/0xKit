@@ -1,0 +1,44 @@
+Devlog 3 - DevBox becomes 0xKit
+
+Big pivot this round. DevBox is turning into 0xKit, a toolkit aimed at CTF
+recon, crypto and forensics. Same offline browser app, very different focus.
+
+Here's the honest backstory. DevBox worked, but it was a pile of small
+converters anyone could find in ten other places. Once the hash generator and
+the PWA were done, I looked at it and thought: this is fine, but it's shallow.
+There's no reason to reach for it over the next tab. So instead of bolting more
+generic tools on, I decided to re-point the whole thing at one kind of user, a
+CTF player, and build the harder tools that crowd actually needs.
+
+The thing that made the pivot click was realising one of DevBox's "nice to
+have" features is a real selling point for CTF. The app does everything in your
+browser and never sends a byte anywhere. For a dev formatting JSON that's a
+shrug. For someone poking at competition data they shouldn't be pasting into a
+random website, that offline, zero-trust property genuinely matters.
+
+The centerpiece is a pipeline. Instead of one tool per page, you stack
+operations and the output of each feeds the next: From Base64, then From Hex,
+then XOR, and so on. It's the CyberChef idea, rebuilt small and dependency-free.
+Under it sits a registry of operations that all speak one language, raw bytes,
+so binary data like a gzip blob survives the chain instead of getting mangled
+through strings. That registry is the real engineering win. Encodings, classical
+ciphers, inflate, hashing, all behind one interface, all running off the main
+thread in a worker so the page never freezes.
+
+Building it meant writing things from scratch that you'd normally npm install:
+MD5 and SHA-1 by hand, a Vigenere solver, a base58 codec (which had a sneaky
+all-zeros bug I only caught because a test went looking for it). Zero runtime
+dependencies, still.
+
+So was the transition worth it? Yes, and for two reasons. One, 0xKit has a point
+of view now. It's for something and someone, instead of being a drawer of
+odds and ends. Two, it forced real work: a composable engine, hand-rolled
+crypto, a pile of tests. That's the difference between a weekend toy and
+something I'm proud to ship.
+
+I also cut tools to commit to the bet, JSON, color and cron are gone. That felt
+scary and then immediately right.
+
+Next up: the Magic button, which takes a blob you don't understand and guesses
+the decode chain for you, then the standalone crypto and forensics tools, and
+finally getting 0xKit live.
