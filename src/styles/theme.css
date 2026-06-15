@@ -4,7 +4,7 @@
   --fg: #1b1f24;
   --fg-muted: #5c6773;
   --border: #e1e4e8;
-  --accent: #2f6feb;
+  --accent: #1b1f24;
   --accent-fg: #ffffff;
   --error: #cf222e;
   --ok: #1a7f37;
@@ -17,8 +17,8 @@
   --fg: #e6edf3;
   --fg-muted: #8b949e;
   --border: #30363d;
-  --accent: #4f8cff;
-  --accent-fg: #ffffff;
+  --accent: #e6edf3;
+  --accent-fg: #0d1117;
   --error: #ff6b6b;
   --ok: #3fb950;
   --code-bg: #161b22;
