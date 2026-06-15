@@ -10,6 +10,7 @@ import { HashGenerator } from './tools/hash/HashGenerator.jsx'
 import { Diff } from './tools/diff/Diff.jsx'
 import { FileHash } from './tools/filehash/FileHash.jsx'
 import { Jwt } from './tools/jwt/Jwt.jsx'
+import { Cron } from './tools/cron/Cron.jsx'
 
 // Single source of truth. Add a tool here (id, name, icon, component) and the
 // sidebar, router, and search pick it up automatically.
@@ -26,4 +27,5 @@ export const tools = [
   { id: 'diff', name: 'Text Diff', icon: '±', component: Diff },
   { id: 'filehash', name: 'File Hash', icon: '⬚', component: FileHash },
   { id: 'jwt', name: 'JWT Decoder', icon: '🔑', component: Jwt },
+  { id: 'cron', name: 'Cron Explainer', icon: '⏲', component: Cron },
 ]
