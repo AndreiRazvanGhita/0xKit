@@ -1,8 +1,8 @@
-# DevBox — Devlogs
+# 0xKit — Devlogs
 
 ## What are you building?
 
-A fast, offline, privacy-first developer toolbox that runs entirely in the browser, built with React + Vite.
+A fast, offline, zero-trust CTF toolkit for recon, crypto, and forensics that runs entirely in the browser, built with React + Vite.
 
 ---
 
