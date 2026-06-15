@@ -15,17 +15,20 @@ import { Cron } from './tools/cron/Cron.jsx'
 // Single source of truth. Add a tool here (id, name, icon, component) and the
 // sidebar, router, and search pick it up automatically.
 export const tools = [
-  { id: 'about', name: 'About', icon: 'ℹ', component: About },
-  { id: 'json', name: 'JSON Formatter', icon: '{}', component: JsonFormatter },
-  { id: 'base64', name: 'Base64', icon: '64', component: Base64 },
-  { id: 'url', name: 'URL Encode', icon: '%', component: UrlCodec },
-  { id: 'regex', name: 'Regex Tester', icon: '.*', component: RegexTester },
-  { id: 'timestamp', name: 'Timestamp', icon: '🕑', component: Timestamp },
-  { id: 'color', name: 'Color Converter', icon: '🎨', component: ColorConverter },
-  { id: 'textcase', name: 'Text Case', icon: 'Aa', component: TextCase },
-  { id: 'hash', name: 'Hash Generator', icon: '#', component: HashGenerator },
-  { id: 'diff', name: 'Text Diff', icon: '±', component: Diff },
-  { id: 'filehash', name: 'File Hash', icon: '⬚', component: FileHash },
-  { id: 'jwt', name: 'JWT Decoder', icon: '🔑', component: Jwt },
-  { id: 'cron', name: 'Cron Explainer', icon: '⏲', component: Cron },
+  { id: 'about', name: 'About', icon: 'ℹ', category: 'About', component: About },
+
+  { id: 'json', name: 'JSON Formatter', icon: '{}', category: 'Convert & Format', component: JsonFormatter },
+  { id: 'base64', name: 'Base64', icon: '64', category: 'Convert & Format', component: Base64 },
+  { id: 'url', name: 'URL Encode', icon: '%', category: 'Convert & Format', component: UrlCodec },
+  { id: 'timestamp', name: 'Timestamp', icon: '🕑', category: 'Convert & Format', component: Timestamp },
+  { id: 'color', name: 'Color Converter', icon: '🎨', category: 'Convert & Format', component: ColorConverter },
+  { id: 'textcase', name: 'Text Case', icon: 'Aa', category: 'Convert & Format', component: TextCase },
+
+  { id: 'regex', name: 'Regex Tester', icon: '.*', category: 'Inspect & Test', component: RegexTester },
+  { id: 'jwt', name: 'JWT Decoder', icon: '🔑', category: 'Inspect & Test', component: Jwt },
+  { id: 'diff', name: 'Text Diff', icon: '±', category: 'Inspect & Test', component: Diff },
+  { id: 'cron', name: 'Cron Explainer', icon: '⏲', category: 'Inspect & Test', component: Cron },
+
+  { id: 'hash', name: 'Hash Generator', icon: '#', category: 'Hash', component: HashGenerator },
+  { id: 'filehash', name: 'File Hash', icon: '⬚', category: 'Hash', component: FileHash },
 ]
