@@ -82,6 +82,12 @@ mark { border-radius: 3px; padding: 0 1px; }
 .about { line-height: 1.6; max-width: 640px; }
 .about__points { margin: 12px 0 0; padding-left: 18px; }
 .about__points li { margin: 4px 0; }
+
+.sidebar__group {
+  margin: 12px 12px 2px; font-size: 11px; font-weight: 600;
+  text-transform: uppercase; letter-spacing: 0.04em; color: var(--fg-muted);
+}
+.sidebar__list { padding-top: 0; }
 .about__heading { margin: 24px 0 12px; font-size: 16px; }
 .about__tools { list-style: none; margin: 0; padding: 0; display: grid;
   grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 8px; }
