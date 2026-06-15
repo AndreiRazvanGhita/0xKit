@@ -1,4 +1,4 @@
-import { toBytes, bytesToText } from '../bytes.js'
+import { toBytes } from '../bytes.js'
 import { md5 } from '../md5.js'
 import { sha1 } from '../sha1.js'
 import { sha256Hex } from '../sha256.js'

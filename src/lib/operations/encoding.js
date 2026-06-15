@@ -42,7 +42,7 @@ function fromBase32(str) {
 const B58 = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz'
 function toBase58(bytes) {
   if (bytes.length === 0) return ''
-  const digits = [0]
+  const digits = []
   for (const b of bytes) {
     let carry = b
     for (let i = 0; i < digits.length; i++) {
@@ -60,7 +60,7 @@ function toBase58(bytes) {
 function fromBase58(str) {
   const s = str.trim()
   if (!s) return new Uint8Array(0)
-  const bytes = [0]
+  const bytes = []
   for (const ch of s) {
     const val = B58.indexOf(ch)
     if (val === -1) throw new Error('invalid base58 char')

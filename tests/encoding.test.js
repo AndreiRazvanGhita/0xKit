@@ -31,6 +31,14 @@ describe('encoding ops', () => {
     const enc = text('to-base58', 'hello')
     expect(text('from-base58', enc)).toBe('hello')
   })
+  it('base58 round-trips zero and leading-zero bytes', () => {
+    for (const arr of [[0], [0, 0, 0], [0, 65], [0, 0, 1, 2]]) {
+      const u = new Uint8Array(arr)
+      const enc = byId['to-base58'].run(u, {})
+      const dec = byId['from-base58'].run(enc, {})
+      expect([...dec]).toEqual(arr)
+    }
+  })
   it('ascii85 round-trips', () => {
     const enc = text('to-ascii85', 'hello world')
     expect(text('from-ascii85', enc)).toBe('hello world')
