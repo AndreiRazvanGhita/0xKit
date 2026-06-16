@@ -10,16 +10,21 @@ export function FileInspect() {
 
   const inspect = async (file) => {
     if (!file) return
-    const slice = file.slice(0, SCAN_LIMIT)
-    const bytes = new Uint8Array(await slice.arrayBuffer())
-    setInfo({
-      name: file.name,
-      size: file.size,
-      truncated: file.size > SCAN_LIMIT,
-      type: detectFileType(bytes),
-      hex: hexDump(bytes, 4096).join('\n'),
-      strings: extractStrings(bytes, 4).slice(0, 200).join('\n'),
-    })
+    try {
+      const slice = file.slice(0, SCAN_LIMIT)
+      const bytes = new Uint8Array(await slice.arrayBuffer())
+      setInfo({
+        name: file.name,
+        size: file.size,
+        truncated: file.size > SCAN_LIMIT,
+        type: detectFileType(bytes),
+        hex: hexDump(bytes, 4096).join('\n'),
+        strings: extractStrings(bytes, 4).slice(0, 200).join('\n'),
+        error: null,
+      })
+    } catch (e) {
+      setInfo({ name: file.name, error: `Could not read file: ${e.message}` })
+    }
   }
 
   const onDrop = (e) => { e.preventDefault(); if (e.dataTransfer.files[0]) inspect(e.dataTransfer.files[0]) }
@@ -35,7 +40,9 @@ export function FileInspect() {
         <input id="fileinspect-input" type="file" style={{ display: 'none' }} onChange={(e) => inspect(e.target.files[0])} />
       </div>
 
-      {info && (
+      {info?.error && <pre className="output output--error" style={{ marginTop: 12 }}>{info.error}</pre>}
+
+      {info && !info.error && (
         <>
           <p className="muted" style={{ marginTop: 12 }}>
             {info.name} · {formatBytes(info.size)} · <span className="badge">{info.type.label}</span>
