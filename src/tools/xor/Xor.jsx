@@ -1,7 +1,7 @@
 import { useMemo } from 'react'
 import { ToolLayout } from '../../components/ToolLayout.jsx'
 import { usePersistentState } from '../../hooks/usePersistentState.js'
-import { hexToBytes, toBytes, bytesToText } from '../../lib/bytes.js'
+import { hexToBytes, toBytes } from '../../lib/bytes.js'
 import { singleByteBruteforce } from './logic.js'
 
 function parseInput(value, format) {
