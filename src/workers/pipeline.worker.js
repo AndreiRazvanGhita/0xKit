@@ -1,5 +1,6 @@
 import { runPipeline } from '../lib/pipeline.js'
 import { toBytes, bytesToText, bytesToHex, printableRatio } from '../lib/bytes.js'
+import { detect } from '../lib/magic.js'
 
 // Handles { kind: 'run', input, steps }. (Phase 3 adds a 'magic' branch.)
 self.onmessage = async (e) => {
@@ -15,6 +16,9 @@ self.onmessage = async (e) => {
           perStep: r.perStep.map((s) => ({ opId: s.opId, ok: s.ok, error: s.error || null })),
         },
       })
+    } else if (payload.kind === 'magic') {
+      const guesses = await detect(toBytes(payload.input), { depth: payload.depth ?? 2 })
+      self.postMessage({ id, type: 'done', result: { guesses } })
     } else {
       self.postMessage({ id, type: 'error', message: `unknown payload kind: ${payload.kind}` })
     }
