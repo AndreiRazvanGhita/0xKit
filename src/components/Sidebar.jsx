@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { navigateTo } from '../hooks/useHashRoute.js'
+import { Icon } from './icons.jsx'
 
 // Preserve first-seen category order from the tools array.
 function groupByCategory(tools) {
@@ -59,7 +60,7 @@ export function Sidebar({ tools, activeId }) {
                     className={'sidebar__item' + (tool.id === activeId ? ' sidebar__item--active' : '')}
                     onClick={() => navigateTo(tool.id)}
                   >
-                    <span className="sidebar__icon">{tool.icon}</span>
+                    <span className="sidebar__icon"><Icon name={tool.icon} /></span>
                     {tool.name}
                   </button>
                 </li>

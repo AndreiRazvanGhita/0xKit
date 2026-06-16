@@ -18,7 +18,7 @@ body {
   height: 56px; padding: 0 16px; border-bottom: 1px solid var(--border);
   background: var(--bg-elevated);
 }
-.header__brand { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; }
+.header__brand { font-weight: 700; font-size: 16px; letter-spacing: -0.01em; display: inline-flex; align-items: center; gap: 8px; }
 
 .sidebar__list { list-style: none; margin: 0; padding: 8px; display: flex; flex-direction: column; gap: 2px; }
 .sidebar__item {
@@ -28,7 +28,7 @@ body {
 }
 .sidebar__item:hover { background: var(--bg); }
 .sidebar__item--active { background: var(--accent); color: var(--accent-fg); }
-.sidebar__icon { width: 18px; text-align: center; }
+.sidebar__icon { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
 .sidebar__search {
   width: calc(100% - 16px); margin: 8px; padding: 8px 10px;
   border: 1px solid var(--border); border-radius: 8px;

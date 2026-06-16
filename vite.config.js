@@ -10,8 +10,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['favicon.svg'],
       manifest: {
-        name: 'DevBox — Developer Toolbox',
-        short_name: 'DevBox',
+        name: '0xKit — Offline CTF Field Kit',
+        short_name: '0xKit',
         description: 'One fast, offline, ad-free toolbox for everyday developer utilities.',
         theme_color: '#2f6feb',
         background_color: '#0d1117',
