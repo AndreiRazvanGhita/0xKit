@@ -16,6 +16,25 @@ export function Pipeline() {
   const [recipe, setRecipe] = usePersistentState('devbox:pipeline:recipe', [])
   const [result, setResult] = useState(null)
   const [view, setView] = useState('text')
+  const [guesses, setGuesses] = useState(null)
+  const [detecting, setDetecting] = useState(false)
+
+  const runMagic = () => {
+    setDetecting(true)
+    run({ kind: 'magic', input })
+      .then((r) => setGuesses(r.guesses))
+      .catch((e) => { if (!e.superseded) setGuesses([]) })
+      .finally(() => setDetecting(false))
+  }
+  const applyGuess = (steps) => {
+    setRecipe(steps.map((opId) => {
+      const op = opById[opId]
+      const params = {}
+      for (const p of op.params) params[p.name] = p.default
+      return { opId, params }
+    }))
+    setGuesses(null)
+  }
 
   useEffect(() => {
     let cancelled = false
@@ -65,8 +84,29 @@ export function Pipeline() {
             </optgroup>
           ))}
         </select>
+        <button className="btn" onClick={runMagic} disabled={detecting}>Magic</button>
         {busy && <span className="muted">running…</span>}
       </div>
+
+      {guesses && (
+        <div className="magic">
+          {guesses.length === 0 ? (
+            <p className="muted">No confident decode found.</p>
+          ) : (
+            <ul className="magic__list">
+              {guesses.map((g, i) => (
+                <li key={i}>
+                  <button className="btn magic__guess" onClick={() => applyGuess(g.steps)}>
+                    <strong>{g.steps.join(' → ')}</strong>
+                    <span className="muted"> · {g.reasons.join(', ') || 'decoded'}</span>
+                    <div className="magic__preview">{g.preview}</div>
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
+      )}
 
       <ol className="recipe">
         {recipe.map((step, i) => {

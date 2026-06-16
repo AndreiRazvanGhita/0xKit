@@ -109,3 +109,8 @@ kbd {
 }
 .recipe__step--error { border-color: var(--error); }
 .btn--active { border-color: var(--accent); background: var(--accent); color: var(--accent-fg); }
+
+.magic { margin-bottom: 12px; }
+.magic__list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.magic__guess { width: 100%; text-align: left; display: block; }
+.magic__preview { margin-top: 4px; font: 12px/1.4 ui-monospace, monospace; color: var(--fg-muted); white-space: pre-wrap; word-break: break-word; }
