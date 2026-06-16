@@ -14,6 +14,7 @@ import { Cron } from './tools/cron/Cron.jsx'
 import { Pipeline } from './tools/pipeline/Pipeline.jsx'
 import { Cipher } from './tools/cipher/Cipher.jsx'
 import { Xor } from './tools/xor/Xor.jsx'
+import { FileInspect } from './tools/fileinspect/FileInspect.jsx'
 
 // Single source of truth. Add a tool here (id, name, icon, component) and the
 // sidebar, router, and search pick it up automatically.
@@ -39,4 +40,6 @@ export const tools = [
 
   { id: 'hash', name: 'Hash Generator', icon: '#', category: 'Hash', component: HashGenerator },
   { id: 'filehash', name: 'File Hash', icon: '⬚', category: 'Hash', component: FileHash },
+
+  { id: 'fileinspect', name: 'File Inspector', icon: '🔎', category: 'Forensics', component: FileInspect },
 ]
