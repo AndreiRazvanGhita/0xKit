@@ -23,11 +23,11 @@ export function About() {
           {installed ? (
             <span className="badge">Installed ✓</span>
           ) : canInstall ? (
-            <button className="btn" onClick={install}>⬇ Install DevBox</button>
+            <button className="btn" onClick={install}>Install 0xKit</button>
           ) : (
             <p className="muted" style={{ margin: 0 }}>
               Install it from your browser menu (“Install app” / “Add to Home
-              Screen”) to use DevBox offline.
+              Screen”) to use 0xKit offline.
             </p>
           )}
         </div>
