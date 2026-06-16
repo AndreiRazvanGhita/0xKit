@@ -5,17 +5,17 @@ export function About() {
   const { canInstall, installed, install } = useInstallPrompt()
 
   return (
-    <ToolLayout title="DevBox" subtitle="Your offline developer toolbox">
+    <ToolLayout title="0xKit" subtitle="Your offline CTF field kit">
       <div className="about">
         <p>
-          A fast, offline, privacy-first developer toolbox that runs entirely in
-          your browser. All the small utilities you keep googling, in one page,
-          nothing you type ever leaves your machine.
+          A fast, offline, zero-trust toolkit for CTF recon, cryptography, and
+          forensics. Paste challenge data and decode it entirely in your browser —
+          nothing you touch ever leaves your machine.
         </p>
         <ul className="about__points">
-          <li>Results update as you type, no submit buttons.</li>
-          <li>Works offline, installable as a PWA.</li>
-          <li>Zero tracking, zero external calls, zero cost.</li>
+          <li>Chain operations in the <strong>Pipeline</strong>, or hit <strong>Magic</strong> to auto-detect an encoding.</li>
+          <li>Classical crypto, XOR brute-force, hashing, and file forensics built in.</li>
+          <li>Works offline, installable as a PWA. Zero tracking, zero external calls.</li>
           <li>Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to search tools.</li>
         </ul>
 
