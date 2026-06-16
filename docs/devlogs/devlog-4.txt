@@ -1,0 +1,32 @@
+Devlog 4 - 0xKit ships
+
+This is the one where it goes live. 0xKit is finished and deployed: a real,
+offline CTF field kit you can open in a browser and actually use mid-competition.
+
+Since last time I built out the parts that make it worth reaching for. The Magic
+button came first. You paste a blob you don't understand, hit Magic, and it tries
+a pile of decodes, scores each result on how much it looks like real data
+(printable ratio, entropy, dictionary words, file magic bytes, a flag marker),
+and hands you the ranked chains. Click one and it loads straight into the
+pipeline. It recurses too, so base64-of-gzip gets unwrapped in one go.
+
+Then the tools a CTF player actually opens at 2am. A Cipher Solver that brute
+forces all 26 Caesar shifts, runs frequency analysis, and guesses a Vigenere key
+length by index of coincidence. An XOR brute-forcer that tries all 256 single
+byte keys and ranks them by printability. A File Inspector that reads magic
+bytes, dumps hex, and pulls strings, all without uploading the file anywhere. A
+Hash Identifier that names the algorithm from a digest's shape.
+
+Last step was the reprofile itself. DevBox the name and the leftover dev tools
+were still hanging around, so I cut JSON, color, cron and text case for good,
+regrouped everything into CTF categories, and rebuilt the look. It's monochrome
+now, with hand-drawn line icons instead of emoji, to match the banner. Small
+thing, but it stopped feeling like a dev toy wearing a costume and started
+feeling like its own thing.
+
+So that's the arc: a drawer of converters became a focused tool for one kind of
+person, and shipping it forced the hard stuff, a byte-level pipeline engine,
+hand-rolled MD5 and SHA, a scoring detector, and a wall of tests to keep it
+honest. Still zero runtime dependencies, still nothing leaves your machine.
+
+0xKit is live. Go decode something.
