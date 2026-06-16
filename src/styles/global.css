@@ -27,7 +27,8 @@ body {
   color: var(--fg); font: inherit; text-align: left; cursor: pointer;
 }
 .sidebar__item:hover { background: var(--bg); }
-.sidebar__item--active { background: var(--accent); color: var(--accent-fg); }
+.sidebar__item--active,
+.sidebar__item--active:hover { background: var(--accent); color: var(--accent-fg); }
 .sidebar__icon { width: 18px; height: 18px; display: inline-flex; align-items: center; justify-content: center; }
 .sidebar__search {
   width: calc(100% - 16px); margin: 8px; padding: 8px 10px;
