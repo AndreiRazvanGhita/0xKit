@@ -1,29 +1,31 @@
-# DevBox
+# 0xKit
 
-One fast, offline, ad-free toolbox for everyday developer utilities. Every tool
-runs entirely in your browser using native APIs — **zero tracking, zero external
-calls, zero cost.**
+A fast, offline, zero-trust **CTF field kit**. Paste challenge data — ciphertext,
+encodings, hashes, suspicious files — and crack it entirely in your browser.
+**Zero tracking, zero external calls, nothing you touch ever leaves your machine.**
 
 **Live:** _coming soon_ — `https://<user>.github.io/devbox/`
 
-## Tools
+## Categories
 
-| Tool | What it does |
-|------|--------------|
-| **JSON Formatter** | Pretty-print + validate, inline errors with line numbers |
-| **Base64** | Encode/decode, direction auto-detected |
-| **URL** | Encode/decode, direction auto-detected |
-| **Regex Tester** | Live match highlighting, `g`/`i`/`m` flags, match count |
-| **Timestamp** | Unix ↔ human date, auto ms vs seconds |
-| **Color Converter** | HEX ↔ RGB ↔ HSL with a live swatch |
-| **Text Case** | camelCase, snake_case, PascalCase, kebab-case, UPPER_CASE, lower, Title |
-| **Hash Generator** | SHA-1 / 256 / 384 / 512 via the Web Crypto API |
+| Category | Tools |
+|----------|-------|
+| **Pipeline + Magic** | Chain decode/encode operations into a recipe, or auto-detect an encoding with Magic |
+| **Crypto** | Cipher Solver (classical ciphers), XOR Brute-Force |
+| **Encoding** | Base64, URL encode/decode (direction auto-detected) |
+| **Forensics** | File Inspector, Hash Identifier, File Hash, Hash Generator |
+| **Recon** | JWT Decoder, Regex Tester, Text Diff, Timestamp |
 
-## Why
+## Why it's interesting
 
-- **All in one place** — no more juggling ten bookmarked single-purpose sites.
-- **Private & offline** — installable PWA, no ads, no analytics, works with no network.
-- **Live results** — everything updates as you type; no submit button anywhere.
+- **Zero runtime dependencies** — React + Vite and plain CSS, no UI library, no
+  router, no tool-logic packages. Everything is hand-rolled.
+- **Hand-rolled hashing** — MD5, SHA-1, and SHA-256 implemented from scratch (no
+  Web Crypto dependency for the legacy algorithms CTFs actually throw at you).
+- **A real pipeline engine** — compose operations into a recipe that runs as a
+  single transform, with a Magic mode that auto-detects the likely encoding.
+- **Private & offline** — installable PWA, no ads, no analytics, works with no
+  network at all.
 
 ## Develop
 
@@ -40,8 +42,9 @@ tool-logic dependencies.
 ## Add a tool
 
 Each tool is a folder in `src/tools/` (a pure `logic.js` + a thin `.jsx`).
-Register one entry in `src/tools.config.js` and it shows up in the sidebar,
-router, and search automatically.
+Register one entry in `src/tools.config.js` (id, name, icon, category, component)
+and it shows up in the sidebar, router, and search automatically. The `icon` is a
+key into the line-icon set in `src/components/icons.jsx`.
 
 ## License
 
